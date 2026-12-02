@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f3ea" />
+    <script>
+      try { if (localStorage.getItem('tadpang-theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#121317'; } } catch (e) {}
+    </script>
+    <title>ตัดปัง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Kanit:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+    <script src="./local_runtime.js"></script>
+    <script type="module" crossorigin src="./assets/index-bO4EBJQt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ShVqaQFS.css">
+      <style id="local-nologin-style">
+      .lineBtn, #lineNote, #lineHelp, #lhArrow, #slipBar,
+      #scrTopup, #scrOwner, #lineGate, #payBox,
+      #scrAccount > .card.c, #lineOkBox, #agentBox, #extBox, #devBox, .recBox,
+      #openPair, #openExt { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- 1 หน้าแรก -->
+      <section id="scrHome" class="screen wide">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="M14.5 14.5 20 20"/><path d="M8.1 8.1 12 12"/></svg>
+          </div>
+          <div>
+            <div class="name">ตัด<span>ปัง</span></div>
+            <div class="muted">ตัดคลิปขายของ ให้ความรู้ ในมือถือ <span id="ver"></span></div>
+          </div>
+          <button type="button" class="themeBtn" id="themeBtn" aria-label="สลับธีมมืด / สว่าง" title="ธีมมืด / สว่าง">🌙</button>
+          <button type="button" class="creditPill" aria-label="บัญชีและเครดิต"><svg width="16" height="16" viewBox="0 0 24 24" fill="#121317" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>…</b></button>
+        </div>
+
+        <div id="crashNote" class="warn" hidden></div>
+        <div id="lineNote" class="note" hidden role="status"></div>
+        <button type="button" class="lineBtn" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6c1.5-1.6 2.2-3.2 2.2-4.8C22 6.6 17.5 3 12 3z"/></svg><span><b>เข้าสู่ระบบด้วย LINE</b><small>ครั้งแรกรับ 5 เครดิตฟรี · เปลี่ยนเครื่องเครดิตไม่หาย</small></span></button>
+
+        <div class="col colA">
+        <div class="card">
+          <div class="big">ถ่ายเสร็จ<br />โยนมาเลย</div>
+          <ol class="steps">
+            <li><b class="on">1</b>เลือกวิดีโอ</li>
+            <li><b>2</b>เลือกแบบคลิป</li>
+            <li><b>3</b>ได้คลิปพร้อมโพสต์</li>
+          </ol>
+          <a class="guideBtn" href="./guide.html#course"><span class="gi" aria-hidden="true">📖</span><span><b>ใช้ครั้งแรก? ดูวิธีใช้ตัดปัง</b><small>ทีละขั้น อ่านจบใน 3 นาที</small></span><span class="ga" aria-hidden="true">→</span></a>
+        </div>
+
+        <label class="pickBtn">
+          <input id="file" type="file" accept="video/*" multiple />
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/><path d="M9.5 9v6"/><path d="M6.5 12h6"/></svg>
+          <span class="t">เลือกวิดีโอ</span>
+          <span class="s">จากคลังภาพในมือถือ · เลือกหลายช็อตได้ (เสียง AI)</span>
+        </label>
+
+        <details id="iosTip" class="tip" hidden>
+          <summary>iPhone: กด "เลือกไฟล์" เร็วกว่า "คลังภาพ"</summary>
+          <div>ในเมนูที่ขึ้นมา ถ้ากด <b>คลังภาพ</b> iPhone จะแปลงไฟล์ก่อน (หมุนนาน) กด <b>เลือกไฟล์</b> จะได้ไฟล์ต้นฉบับทันที<br />
+          คลิปยังไม่อยู่ในแอปไฟล์? ทำครั้งเดียว: แอปรูปภาพ → เปิดคลิป → ปุ่มแชร์ → <b>บันทึกไปยังไฟล์</b></div>
+        </details>
+        <div class="safe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FD6A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          วิดีโอไม่ถูกอัปโหลด ทำในมือถือคุณเอง
+        </div>
+        <div class="themeHead"><h2>เมนู</h2></div>
+        <div class="menuGrid">
+          <button id="openClips" class="menuTile" type="button"><span class="mi" aria-hidden="true">📂</span><b>คลิปของฉัน</b><small>คลิปที่ทำแล้ว · โพสต์อัตโนมัติ</small></button>
+          <button id="openProducts" class="menuTile" type="button"><span class="mi" aria-hidden="true">🛍️</span><b>สินค้าของฉัน</b><small>สินค้าที่ดึงมาแล้ว</small></button>
+          <button id="openPair" class="menuTile" type="button"><span class="mi" aria-hidden="true">📲</span><b>มือถือ ↔ คอม</b><small>ส่งคลิปข้ามเครื่องด้วย QR</small></button>
+          <button id="openExt" class="menuTile" type="button"><span class="mi" aria-hidden="true">💻</span><b>ส่วนขยาย Chrome</b><small>ดึงสินค้า · โพสต์จากคอม</small></button>
+          <button id="openAcctTile" class="menuTile" type="button"><span class="mi" aria-hidden="true">🔑</span><b>ตั้งค่าคีย์ AI</b><small>Gemini · RelayRouter · OpenRouter · OpenAI</small></button>
+          <a class="menuTile hot" href="./guide.html#course"><span class="mi" aria-hidden="true">📖</span><b>คู่มือวิธีใช้ตัดปัง</b><small>อ่าน 3 นาที · ทีละขั้น</small></a>
+        </div>
+        </div>
+
+        <div class="col colB">
+        <div class="themeHead">
+          <h2>ไม่มีคลิป? ให้แอปทำให้</h2>
+          <span class="muted small">ไม่ต้องถ่าย ไม่ต้องพูด</span>
+        </div>
+        <div id="themeGrid" class="themeGrid"></div>
+
+        <div class="themeHead">
+          <h2>พูดหน้ากล้อง</h2>
+          <span class="muted small">ถ่ายตามบท แอปทำกราฟิกให้</span>
+        </div>
+        <div id="themeGrid2" class="themeGrid"></div>
+        </div>
+      </section>
+
+      <!-- 2 เลือกแบบคลิป -->
+      <section id="scrStyle" class="screen wide" hidden>
+        <div class="top">
+          <button class="iconBtn" id="backHome" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+          <button type="button" class="creditPill" aria-label="บัญชีและเครดิต"><svg width="16" height="16" viewBox="0 0 24 24" fill="#121317" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>…</b></button>
+        </div>
+
+        <div class="col colA">
+        <div class="fileChip">
+          <video id="thumb" muted playsinline preload="metadata"></video>
+          <div>
+            <div class="b">คลิปของคุณ</div>
+            <div class="muted" id="fileInfo"></div>
+          </div>
+        </div>
+        <div id="clipStrip" class="clipStrip" hidden></div>
+        <div id="multiBox" class="card multiBox" hidden>
+          <div class="label">หลายไฟล์ ทำแบบไหน</div>
+          <div class="multiRow" role="radiogroup" aria-label="หลายไฟล์ทำแบบไหน">
+            <button type="button" class="kindBtn" data-multi="join" role="radio"><b>🔗 ต่อเป็นคลิปเดียว</b><small>คลิปสั้นทีละประโยค ใช้ทุกประโยค</small></button>
+            <button type="button" class="kindBtn" data-multi="mix" role="radio"><b>✂️ ยำรวม เลือกช่วงเด็ด</b><small>หลายคลิปยาว เหลือคลิปเดียวตามเวลาที่ตั้ง</small></button>
+            <button type="button" class="kindBtn" data-multi="each" role="radio"><b>🎞 1 ไฟล์ = 1 คลิป</b><small id="eachSmall">ถ่ายยาวรวดเดียว ได้คลิปตามจำนวนไฟล์</small></button>
+          </div>
+          <div id="mixTargetRow" class="toneRow" role="radiogroup" aria-label="ความยาวคลิปที่ยำ" hidden>
+            <span class="muted small">ยาวไม่เกิน</span>
+            <button type="button" class="voiceBtn" data-target="30" role="radio">30 วิ</button>
+            <button type="button" class="voiceBtn" data-target="45" role="radio">45 วิ</button>
+            <button type="button" class="voiceBtn" data-target="60" role="radio">60 วิ</button>
+            <button type="button" class="voiceBtn" data-target="90" role="radio">90 วิ</button>
+          </div>
+          <div id="multiNote" class="muted small"></div>
+        </div>
+        <input id="moreFile" type="file" accept="video/*" multiple hidden />
+
+        <h2>แบบคลิป</h2>
+        <div class="kindRow" role="radiogroup" aria-label="แบบคลิป">
+          <button type="button" class="kindBtn on" data-kind="aff" role="radio" aria-checked="true"><b>🛒 ขายของ</b><small>ปักตะกร้า TikTok Shop · นายหน้าหรือร้านตัวเอง</small></button>
+          <button type="button" class="kindBtn" data-kind="know" role="radio" aria-checked="false"><b>💡 ให้ความรู้</b><small>ใช้คลิปที่พูดเอง ไม่มีตะกร้า</small></button>
+        </div>
+
+        <h2>เสียงในคลิป</h2>
+        <div class="styles" role="radiogroup" aria-label="เสียงในคลิป">
+          <button type="button" class="audioCard on" data-audio="own" role="radio" aria-checked="true">
+            <span class="ic" aria-hidden="true">🎙️</span>
+            <span><b>พูดเองในคลิป</b><small>ตัดช่วงเงียบ คำพูดซ้ำ ใส่ซับตามเสียง</small></span>
+          </button>
+          <button type="button" class="audioCard" data-audio="voice" role="radio" aria-checked="false">
+            <span class="ic" aria-hidden="true">🤖</span>
+            <span><b>เสียง AI พากย์</b><small>ไม่ต้องพูด ไม่ต้องเห็นหน้า ถ่ายแค่สินค้า</small></span>
+          </button>
+        </div>
+        <div id="knowHint" class="voiceHint" hidden>🤖 อยากใช้เสียง AI พากย์ ไม่ต้องพูดเอง → ใช้ <button type="button" class="linkBtn" id="knowToPull">🧲 คลิปดึงคน</button> (ใส่ฟุตเทจของคุณได้ เขียนบทให้ เล่าแบบให้คนเชื่อใจ)</div>
+        <div id="voiceHint" class="voiceHint" hidden>🤖 เสียง AI จะพากย์ใหม่ทั้งคลิป ไม่ใช้เสียงในฟุต · ถ้าฟุตมีเสียงพูดของคุณ แตะ <b>🎙️ พูดเองในคลิป</b></div>
+        <div id="voiceBox" class="card voiceBox" hidden>
+          <div class="voiceRow">
+            <button type="button" class="voiceBtn on" data-voice="female" aria-pressed="true">👩 ผู้หญิง</button>
+            <button type="button" class="voiceBtn" data-voice="male" aria-pressed="false">👨 ผู้ชาย</button>
+            <button type="button" id="voiceSample" class="voiceBtn play" aria-label="ฟังตัวอย่างเสียง">▶︎ ฟัง</button>
+          </div>
+          <div class="label">คนพากย์ (แตะเพื่อฟังเสียง)</div>
+          <div id="voiceStyles" class="voiceStyles" role="radiogroup" aria-label="คนพากย์"></div>
+          <div id="cloneVoices" class="cloneVoices" hidden></div>
+          <div class="label">โทนเสียงพูด</div>
+          <div class="toneRow" role="radiogroup" aria-label="โทนเสียงพูด">
+            <button type="button" class="voiceBtn on" data-tone="bright" aria-checked="true" role="radio">😊 สดใส</button>
+            <button type="button" class="voiceBtn" data-tone="hype" aria-checked="false" role="radio">🔥 ตื่นเต้น</button>
+            <button type="button" class="voiceBtn" data-tone="friend" aria-checked="false" role="radio">🤝 เป็นกันเอง</button>
+            <button type="button" class="voiceBtn" data-tone="calm" aria-checked="false" role="radio">🧘 นุ่ม น่าเชื่อถือ</button>
+            <button type="button" class="voiceBtn" data-tone="fun" aria-checked="false" role="radio">😜 ตลก กวนๆ</button>
+            <button type="button" class="voiceBtn" data-tone="custom" aria-checked="false" role="radio">✍️ พิมพ์เอง</button>
+          </div>
+          <label class="sr" for="toneText">โทนเสียงที่ต้องการ</label>
+          <input id="toneText" class="field" type="text" maxlength="80" placeholder="เช่น เสียงพี่สาวใจดี พูดช้าๆ ชวนอบอุ่น" hidden />
+          <div class="muted small">โทนเปลี่ยนทั้งน้ำเสียงและสำนวนบท (ปุ่ม ▶︎ ฟัง ยังเป็นเสียงตัวอย่างแบบปกติ)</div>
+          <label class="label" for="vScript">สคริปต์ของฉัน (ไม่ใส่ = AI เขียนให้)</label>
+          <textarea id="vScript" class="field script" rows="6" maxlength="3000" placeholder="บรรทัดละประโยค เช่น&#10;ฟิล์มกระจกตัวนี้ ติดเองได้ใน 1 นาที&#10;ราคาแค่ 99 บาท ส่งฟรี&#10;กดตะกร้าเลย ของหมดไว"></textarea>
+          <div class="muted small" id="vScriptNote">ใส่แล้ว AI จะไม่แก้คำเลย เสียงพากย์อ่านตามนี้ทุกบรรทัด (บอกราคา คำขายแรงๆ ได้) · ผู้ใช้รับผิดชอบเนื้อหาเองตามกฎ TikTok</div>
+          <div id="vInfoBox">
+          <div class="muted small">AI ดูภาพจากคลิปแล้วเขียนบทให้ ใส่ข้อมูลด้านล่างช่วยให้บทแม่นขึ้น (ไม่ใส่ก็ได้)</div>
+          <label class="sr" for="vName">ชื่อสินค้า</label>
+          <input id="vName" class="field" type="text" maxlength="80" placeholder="ชื่อสินค้า เช่น แว่นกันแดดเลนส์ UV400" />
+          <label class="sr" for="vPrice">ราคา</label>
+          <input id="vPrice" class="field" type="text" maxlength="40" placeholder="ราคา เช่น 199 บาท ส่งฟรี" />
+          <label class="sr" for="vPoints">จุดเด่น</label>
+          <textarea id="vPoints" class="field" rows="3" maxlength="300" placeholder="จุดเด่น เช่น เบา ใส่สบาย กันแดดได้ ขาโลหะแข็งแรง"></textarea>
+          </div>
+        </div>
+        <div id="affBox" class="card affBox" hidden>
+            <div class="muted small">พูดเองในคลิป หรือใส่ "สคริปต์ของฉัน" = ใช้คำของคุณทุกคำ (คุณรับผิดชอบเนื้อหาเอง) · ให้ AI เขียนบท = AI ทำตามกฎ TikTok Shop ไม่พูดราคา ใช้ "เช็คราคาในตะกร้า"</div>
+            <div id="savedBox" hidden>
+              <div class="label">สินค้าที่เคยทำ <span class="muted small">แตะเพื่อทำคลิปตะกร้าเดิม</span></div>
+              <input id="savedFind" class="field savedFind" type="search" placeholder="🔎 ค้นหาสินค้า" hidden />
+              <div id="savedList" class="savedList"></div>
+            </div>
+            <div class="muted small">💻 ผู้ซื้อแบบถาวร: ใช้ส่วนขยาย Chrome "ตัดปัง Connect" ดึงสินค้า TikTok Shop พร้อมรูปจากคอม มาอยู่ใน "สินค้าที่เคยทำ" ทุกเครื่อง (<a href="./guide.html#ext">คู่มือ</a> · ดาวน์โหลดในหน้าบัญชี)</div>
+            <div class="label">สินค้า TikTok Shop</div>
+            <button type="button" id="affShot" class="voiceBtn affShot">📷 แคปหน้าสินค้า ให้ AI อ่าน (ฟรี)</button>
+            <input id="affShotFile" type="file" accept="image/*" multiple hidden />
+            <div id="affMsg" class="muted small" aria-live="polite"></div>
+            <img id="affPhoto" class="affPhoto" alt="รูปสินค้า" hidden />
+            <label class="sr" for="affName">ชื่อสินค้า</label>
+            <input id="affName" class="field" type="text" maxlength="120" placeholder="ชื่อสินค้า" />
+            <div id="affVoiceOnly">
+            <label class="sr" for="affDetails">รายละเอียดสินค้า</label>
+            <textarea id="affDetails" class="field" rows="4" maxlength="3000" placeholder="รายละเอียดสินค้า (ดึงจากหน้าร้านให้ หรือพิมพ์เอง) AI จะพูดเฉพาะข้อมูลที่อยู่ตรงนี้"></textarea>
+            <label class="sr" for="affExp">ใช้จริงแล้วรู้สึกยังไง</label>
+            <textarea id="affExp" class="field" rows="2" maxlength="400" placeholder="ใช้จริงแล้วรู้สึกยังไง (ไม่ใส่ก็ได้ ถ้าไม่ใส่ บทจะไม่อ้างว่าเคยใช้)"></textarea>
+            <div class="label">แบบบท</div>
+            <div class="toneRow" role="radiogroup" aria-label="แบบบท">
+              <button type="button" class="voiceBtn on" data-aff-theme="review" role="radio" aria-checked="true">⭐ รีวิวตรงปก</button>
+              <button type="button" class="voiceBtn" data-aff-theme="quick" role="radio" aria-checked="false">⚡ สั้น ขายไว</button>
+              <button type="button" class="voiceBtn" data-aff-theme="problem" role="radio" aria-checked="false">😩 ปัญหา → ทางออก</button>
+              <button type="button" class="voiceBtn" data-aff-theme="reasons" role="radio" aria-checked="false">3️⃣ 3 เหตุผลต้องมี</button>
+              <button type="button" class="voiceBtn" data-aff-theme="pull" role="radio" aria-checked="false">📚 ความรู้ก่อนขาย</button>
+              <button type="button" class="voiceBtn" data-aff-theme="random" role="radio" aria-checked="false">🎲 สุ่ม</button>
+            </div>
+            <div class="muted small">บทจะไม่พูดราคา ส่วนลด หรือคำเกินจริง ตามกฎนายหน้า TikTok Shop</div>
+            </div>
+            <div class="label">ทำกี่คลิป</div>
+            <div class="toneRow countRow" role="radiogroup" aria-label="จำนวนคลิป">
+              <button type="button" class="voiceBtn on" data-aff-count="1" role="radio" aria-checked="true">1 คลิป</button>
+              <button type="button" class="voiceBtn" data-aff-count="3" role="radio" aria-checked="false">3 คลิป</button>
+              <button type="button" class="voiceBtn" data-aff-count="5" role="radio" aria-checked="false">5 คลิป</button>
+              <button type="button" class="voiceBtn" data-aff-count="10" role="radio" aria-checked="false">10 คลิป</button>
+              <label class="countIn"><span class="sr">พิมพ์จำนวนคลิป</span><input id="affCountIn" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="พิมพ์" /> คลิป</label>
+            </div>
+            <label id="affMixRow" class="affMix"><input id="affMix" type="checkbox" checked /> <span id="affMixText">สุ่มสไตล์ทุกคลิป: แบบบท โทนเสียง ลุค และหน้าปกไม่ซ้ำกัน</span></label>
+            <div id="affCountNote" class="muted small"></div>
+            <div id="affOwnNote" class="muted small" hidden>พูดเองในคลิป: แอปตัดช่วงเงียบ ใส่ซับ หัวข้อ ปก แคปชัน และชื่อตะกร้าให้ (หลายไฟล์ทำหลายคลิปได้ เลือกจำนวนด้านล่าง) · คำที่คุณพูดจะไม่ถูกแก้ แต่ตัวหนังสือบนจอและแคปชันจะไม่ใส่ราคาหรือคำเกินจริง</div>
+            <div class="muted small">คลิปที่เสร็จจะถูกเก็บใน "คลิปของฉัน" 7 วัน (เก็บเฉพาะคลิปที่เสร็จ ไม่อัปโหลดวิดีโอดิบ)</div>
+        </div>
+
+
+        </div>
+
+        <div class="col colB">
+        <div id="brollBox" class="brollBox">
+          <div class="label">ภาพแทรก B-roll <span class="muted small">(ไม่ใส่ก็ได้)</span></div>
+          <div id="brollStrip" class="clipStrip"></div>
+          <div class="muted small">แทรกรูปหรือคลิปสินค้าตอนคุณพูด เสียงยังเป็นเสียงคุณ แอปเลือกจังหวะให้ ย้ายได้ในหน้า "แก้ซับ" (ปุ่ม 🖼)</div>
+          <input id="brollFile" type="file" accept="image/*,video/*" multiple hidden />
+        </div>
+
+        <div class="label">ลุคคลิป</div>
+        <div class="toneRow" role="radiogroup" aria-label="ลุคคลิป">
+          <button type="button" class="voiceBtn" data-lookkind="fun" role="radio" aria-checked="false">🎉 สนุก สติกเกอร์</button>
+          <button type="button" class="voiceBtn" data-lookkind="clean" role="radio" aria-checked="false">✨ คลีน เน้นคำ</button>
+          <button type="button" class="voiceBtn" data-lookkind="pro" role="radio" aria-checked="false">🎬 โปร มินิมอล</button>
+          <button type="button" class="voiceBtn" data-lookkind="mix" role="radio" aria-checked="false">🎲 สุ่ม</button>
+        </div>
+        <div class="muted small">คลีน: ภาพเต็มจอ หัวข้อปักด้านบนทั้งคลิป เด้งเฉพาะคำขายกลางจอพร้อมเสียง ภาพสินค้าลอยตอนบอกจุดเด่น ซูมเข้าออกช้าๆ ไม่มีซับทีละคำ · โปร: ฟอนต์เรียบ ขยับนุ่ม มีเกรนฟิล์ม · สุ่ม: สลับสนุกกับคลีน</div>
+
+        <div class="label">ตัวช่วยอัตโนมัติ</div>
+        <div class="chips">
+          <button type="button" class="chip on" data-h="silence" aria-pressed="true">ตัดช่วงเงียบ</button>
+          <button type="button" class="chip on" data-h="repeats" aria-pressed="true">ตัดคำพูดซ้ำ</button>
+          <button type="button" class="chip on" data-h="bouncy" aria-pressed="true">ซับเด้ง</button>
+          <button type="button" class="chip on" data-h="sfx" aria-pressed="true">เสียงเอฟเฟกต์</button>
+          <button type="button" class="chip on" data-h="cover" aria-pressed="true">ใส่หน้าปก</button>
+          <button type="button" class="chip" data-h="review" aria-pressed="false">ตรวจแผนก่อนตัด</button>
+          <button type="button" class="chip soon" disabled>หน้าเนียน · เร็วๆ นี้</button>
+        </div>
+
+        <div class="speedBox">
+          <label for="speedRange" class="label">ความเร็วพูด <b id="speedVal">1.0x ปกติ</b></label>
+          <input id="speedRange" type="range" min="1" max="1.5" step="0.05" value="1" />
+          <div class="speedMarks muted small"><span>ปกติ</span><span>1.25x</span><span>1.5x</span></div>
+          <div class="muted small">พูดช้าเลื่อนขวา คลิปกระชับขึ้น เสียงไม่แหลม ใช้ได้ทั้งพูดเองและเสียง AI</div>
+        </div>
+
+        <div id="costLine" class="muted c"></div>
+        <button id="go" class="mainBtn" type="button">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m5.6 18.4 2.1-2.1"/><path d="m16.3 7.7 2.1-2.1"/></svg>
+          เริ่มทำคลิป
+        </button>
+        </div>
+      </section>
+
+      <!-- 2b ธีมคลิป (ทำคลิปโดยไม่ต้องมีวิดีโอ) -->
+      <section id="scrTheme" class="screen" hidden>
+        <div class="top">
+          <button class="iconBtn" id="themeBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline" id="themeTitle"></h2>
+          <button type="button" class="creditPill" aria-label="บัญชีและเครดิต"><svg width="16" height="16" viewBox="0 0 24 24" fill="#121317" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>…</b></button>
+        </div>
+        <div id="themeBody" class="themeBody"></div>
+        <div id="themeCost" class="muted c"></div>
+        <button id="themeGo" class="mainBtn" type="button">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><path d="m5.6 5.6 2.1 2.1"/><path d="m16.3 16.3 2.1 2.1"/><path d="m5.6 18.4 2.1-2.1"/><path d="m16.3 7.7 2.1-2.1"/></svg>
+          <span id="themeGoText">เริ่มทำคลิป</span>
+        </button>
+      </section>
+
+      <!-- 3 กำลังทำ -->
+      <section id="scrWork" class="screen" hidden>
+        <div class="dots c"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="ringWrap">
+          <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+            <circle cx="105" cy="105" r="90" fill="none" stroke="#2C2F37" stroke-width="18" />
+            <circle id="ring" cx="105" cy="105" r="90" fill="none" stroke="#FFD51A" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 566" transform="rotate(-90 105 105)" />
+          </svg>
+          <div class="ringText"><div id="pct" class="pct">0%</div><div id="eta" class="muted"></div></div>
+        </div>
+        <h2 class="c" id="workTitle">กำลังทำคลิปให้นะ…</h2>
+        <ul class="checklist" id="checklist">
+          <li data-k="listen">ฟังเสียงพูด</li>
+          <li data-k="cut">ตัดช่วงเงียบ + คำพูดซ้ำ</li>
+          <li data-k="render">ใส่ซับเด้ง + ลูกเล่น</li>
+          <li data-k="caption">เขียนแคปชันโพสต์</li>
+        </ul>
+        <div class="warn y">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFD51A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          เปิดจอค้างไว้นะ อย่าสลับแอป
+        </div>
+        <div id="workError" class="err" hidden></div>
+        <button id="cancel" class="ghostBtn" type="button">ยกเลิก</button>
+      </section>
+
+      <!-- 4 เสร็จแล้ว -->
+      <section id="scrDone" class="screen wide" hidden>
+        <div class="doneHead">
+          <div class="okDot" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+          <div class="big2">เสร็จแล้ว!</div>
+          <div class="muted" id="doneInfo"></div>
+        </div>
+        <div class="col colA">
+        <video id="result" controls playsinline></video>
+        <button id="save" class="mainBtn" type="button">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          บันทึกลงเครื่อง
+        </button>
+        <a id="dl" download="tadpang.mp4" hidden>ดาวน์โหลด</a>
+        </div>
+
+        <div class="col colB">
+        <div class="card cap">
+          <div class="capHead"><b>แคปชันพร้อมโพสต์</b><button id="copyCap" class="pill" type="button">คัดลอก</button></div>
+          <div id="caption" class="capText"></div>
+        </div>
+        <button id="myClipNote" class="secBtn" type="button" hidden>📂 บันทึกใน "คลิปของฉัน" แล้ว · ดูทั้งหมด</button>
+        <div class="card cap" id="cartCard" hidden>
+          <div class="capHead"><b>ชื่อตะกร้า</b><button id="copyCart" class="pill" type="button">คัดลอก</button></div>
+          <div id="cartTitle" class="capText"></div>
+          <div class="muted small">ใส่ตอนเพิ่มสินค้าในหน้าโพสต์ TikTok (ไม่เกิน 30 ตัวอักษร)</div>
+        </div>
+        <div class="card fix" id="fixCard">
+          <div class="capHead"><b>ไม่ถูกใจ แก้ตรงไหน?</b><span class="muted small">ไม่เสียเครดิต</span></div>
+          <div class="fixGrid">
+            <button class="fixBtn" data-fix="head" type="button">✂️ ตัดตอนต้นทิ้ง</button>
+            <button class="fixBtn" data-fix="tail" type="button">✂️ ตัดตอนท้ายทิ้ง</button>
+            <button class="fixBtn" data-fix="faster" type="button">⚡ เร็วขึ้น</button>
+            <button class="fixBtn" data-fix="slower" type="button">🐢 ช้าลง</button>
+            <button class="fixBtn" data-fix="sfx" type="button">🔇 ไม่เอาเสียงเอฟเฟกต์</button>
+            <button class="fixBtn" data-fix="caption" type="button">🔤 เปลี่ยนแบบซับ</button>
+            <button class="fixBtn" data-fix="undo" type="button" hidden>↩️ ย้อนกลับ</button>
+          </div>
+        </div>
+        <button id="reshuffle" class="secBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          สุ่มลุคใหม่ (สี ลูกเล่น)
+        </button>
+        <button id="themeEdit" class="secBtn" type="button" hidden>✏️ แก้บทแล้วทำใหม่</button>
+        <div class="row2">
+          <button id="toEdit" class="secBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            แก้ซับ
+          </button>
+          <button id="again" class="secBtn" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            ทำคลิปใหม่
+          </button>
+        </div>
+        <details class="debug" id="debugBox" hidden>
+          <summary>ข้อมูลทดสอบ (ส่งให้ทีม)</summary>
+          <pre id="stats"></pre>
+          <button id="copyStats" class="pill" type="button">คัดลอกข้อมูลทดสอบ</button>
+        </details>
+        </div>
+      </section>
+
+      <!-- 5 แก้ซับ -->
+      <section id="scrEdit" class="screen" hidden>
+        <div class="top">
+          <button class="iconBtn" id="backDone" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline" id="linesTitle">แก้ซับ</h2>
+          <div></div>
+        </div>
+        <div class="muted" id="linesHint">แตะข้อความเพื่อแก้ · กด ✕ = ตัดท่อนนั้นทิ้งทั้งเสียงและภาพ · ลบข้อความทิ้ง = ไม่แสดงซับ</div>
+        <div id="tlHost" hidden></div>
+        <div id="subList" class="subList"></div>
+        <button id="applySubs" class="mainBtn" type="button">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#121317" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+          <span id="applyLabel">ใช้แบบนี้</span>
+        </button>
+      </section>
+
+      <!-- เติมเครดิต -->
+      <section id="scrPair" class="screen" hidden>
+        <div class="top">
+          <button class="iconBtn" id="pairBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">ส่งคลิป มือถือ ↔ คอม</h2>
+          <div></div>
+        </div>
+        <div id="pairState" class="pairState" aria-live="polite"></div>
+        <div id="pairHost" class="card pairHost" hidden>
+          <div id="pairQr" class="pairQr" role="img" aria-label="QR สำหรับเชื่อมต่ออีกเครื่อง"></div>
+          <div class="pairCode">รหัส <b id="pairCode"></b></div>
+          <ol class="paySteps">
+            <li>ให้ 2 เครื่องต่อ Wi-Fi เดียวกัน (เร็วที่สุด)</li>
+            <li>เปิดกล้องมือถือ สแกน QR แล้วแตะลิงก์ที่ขึ้นมา</li>
+            <li>เชื่อมต่อแล้ว เลือกคลิปส่งได้ทั้งสองทาง</li>
+          </ol>
+          <button id="pairNew" class="secBtn" type="button">สร้าง QR ใหม่</button>
+        </div>
+        <div id="pairJoinBox" class="card" hidden>
+          <div class="label">หรือพิมพ์รหัสจากอีกเครื่อง</div>
+          <div class="affLinkRow">
+            <label class="sr" for="pairCodeIn">รหัส 8 ตัว</label>
+            <input id="pairCodeIn" class="field" maxlength="9" placeholder="เช่น ABCD2345" autocapitalize="characters" autocomplete="off" />
+            <button id="pairJoin" class="pill" type="button">เชื่อมต่อ</button>
+          </div>
+        </div>
+        <div id="pairLinked" hidden>
+          <button id="pairSend" class="mainBtn" type="button">📤 เลือกคลิปส่งไปอีกเครื่อง</button>
+          <input id="pairPick" type="file" accept="video/*,image/*" multiple hidden />
+          <div class="muted small">iPhone: อยากได้คุณภาพเต็ม ให้แตะ "เลือกไฟล์" (Files) แทนคลังรูป เพราะคลังรูปอาจย่อคลิปให้ · ระหว่างส่งเปิดหน้านี้ค้างไว้ อย่าล็อกจอ</div>
+          <button id="pairUse" class="mainBtn" type="button" hidden>🎬 ใช้คลิปที่ได้รับ ทำคลิปเลย</button>
+          <div class="label" id="pairInHead" hidden>ได้รับ</div>
+          <div id="pairIn" class="pairList"></div>
+          <div class="label" id="pairOutHead" hidden>ส่งออก</div>
+          <div id="pairOut" class="pairList"></div>
+        </div>
+        <div class="muted small">ไฟล์ส่งตรงระหว่าง 2 เครื่อง ถ้าต่อตรงไม่ได้จะส่งผ่านตัวกลางแบบเข้ารหัส ไม่มีการเก็บไฟล์ · ปิดหน้านี้ = ตัดการเชื่อมต่อ</div>
+      </section>
+
+      <section id="scrClips" class="screen full" hidden>
+        <div class="top">
+          <button class="iconBtn" id="clipsBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">คลิปของฉัน</h2>
+          <div></div>
+        </div>
+        <div id="clipsNote" class="muted small" aria-live="polite"></div>
+        <div id="clipsList" class="myClips"></div>
+      </section>
+
+      <section id="scrProducts" class="screen full" hidden>
+        <div class="top">
+          <button class="iconBtn" id="productsBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">สินค้าของฉัน</h2>
+          <div></div>
+        </div>
+        <div id="productsNote" class="muted small" aria-live="polite"></div>
+        <div id="productsList" class="prodList"></div>
+      </section>
+
+      <section id="scrStats" class="screen full" hidden>
+        <div class="top">
+          <button class="iconBtn" id="statsBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">สถิติหน้าขาย</h2>
+          <div></div>
+        </div>
+        <div id="statsBox" class="statsBox"></div>
+      </section>
+
+      <section id="scrOwner" class="screen full" hidden>
+        <div class="top">
+          <button class="iconBtn" id="ownerBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">แดชบอร์ดเจ้าของ</h2>
+          <div></div>
+        </div>
+        <div id="ownerNote" class="muted small" aria-live="polite"></div>
+        <div id="ownerBox" class="ownerBox"></div>
+      </section>
+
+      <label class="slipBar" id="slipBar" for="slip" hidden>โอนแล้ว? <b>แนบสลิปตรงนี้ →</b></label>
+      <div class="lhArrow" id="lhArrow" hidden aria-hidden="true">↗<span>แตะ ••• ตรงนี้</span></div>
+      <div class="lineHelp" id="lineHelp" hidden>
+        <div class="lhSheet" role="dialog" aria-label="เข้าสู่ระบบ LINE">
+          <button class="lhX" id="lhX" type="button" aria-label="ปิด">×</button>
+          <b id="lhTitle">เปิดจากแอปอยู่</b>
+          <p class="muted small" id="lhWhy"></p>
+          <a class="mainBtn lhLine" id="lhLine" href="#">เปิดด้วยแอป LINE →</a>
+          <a class="secBtn lhExt" id="lhExt" href="#">เปิดในเบราว์เซอร์ →</a>
+          <ol class="lhSteps" id="lhSteps" hidden>
+            <li>แตะปุ่ม <span class="lhDots">•••</span> มุมขวาบนของจอ</li>
+            <li>เลือก <b>"เปิดในเบราว์เซอร์"</b> (Open in browser)</li>
+            <li>ในเบราว์เซอร์ กด <b>ลองใช้ฟรี</b> อีกครั้ง แล้ว LINE จะเด้งให้เข้าสู่ระบบ</li>
+          </ol>
+          <div class="lhTip"><span id="lhTipText">ถ้าปุ่มบนไม่เปิด: แตะ <span class="lhDots">•••</span> มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์" หรือคัดลอกลิงก์ไปวางใน Safari / Chrome</span><code id="lhLink"></code><button class="secBtn" id="lhCopy" type="button">คัดลอกลิงก์</button></div>
+          <button class="ghostBtn" id="lhGo" type="button">ลองเข้าสู่ระบบในหน้านี้ต่อ</button>
+        </div>
+      </div>
+
+      <section id="scrTopup" class="screen" hidden>
+        <div class="top">
+          <button class="iconBtn" id="topupBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">เติมเครดิต</h2>
+          <div></div>
+        </div>
+        <div id="topupNote" class="warn" hidden></div>
+        <div id="creditsClosed" class="warn" hidden>ปิดเติมเครดิตชั่วคราว ตอนนี้เปิดขายเฉพาะแบบถาวร 990 บาท จ่ายครั้งเดียว อัปเดตฟรีตลอดไป</div>
+        <div id="shopClosed" class="warn" hidden>ยังไม่เปิดรับชำระเงิน ทักเพจ Creator Tool Hub ได้เลย</div>
+        <div class="muted">1 เครดิต = ทำคลิป 1 ครั้ง จากวิดีโอดิบไม่เกิน 2 นาที · สุ่มลุคใหม่และแก้ซับฟรี ไม่หักเครดิต</div>
+        <div id="packs" class="styles" role="radiogroup" aria-label="แพ็กเครดิต"></div>
+        <!-- ถาวร: sign in with LINE before paying, so the purchase follows the user to any phone (launch, 28 Nov 2026) -->
+        <div id="lineGate" class="card lineGate" hidden>
+          <b>เข้าสู่ระบบด้วย LINE ก่อนโอน</b>
+          <p class="muted small">แบบถาวรจะผูกกับบัญชี LINE ของคุณ เปลี่ยนมือถือ เปลี่ยนเครื่อง หรือล้างเบราว์เซอร์ ก็ใช้ต่อได้ ไม่หาย</p>
+          <button type="button" class="lineBtn" id="gateLine"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6c1.5-1.6 2.2-3.2 2.2-4.8C22 6.6 17.5 3 12 3z"/></svg><span><b>เข้าสู่ระบบด้วย LINE แล้วซื้อต่อ</b><small>เสร็จแล้วกลับมาหน้าซื้ออัตโนมัติ</small></span></button>
+          <button type="button" class="linkBtn gateSkip" id="gateSkip">ซื้อโดยไม่เข้า LINE (ไม่แนะนำ)</button>
+        </div>
+        <div id="payBox" class="card payBox" hidden>
+          <ol class="payStepper" id="payStepper" aria-label="ขั้นตอน"><li class="on">1 โค้ด (ถ้ามี)</li><li>2 โอน</li><li>3 แนบสลิป</li></ol>
+          <label class="refRow"><span class="small">โค้ดส่วนลด (ถ้ามี)</span><input id="refCode" class="field" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="กรอกโค้ดส่วนลด" /><span id="refMsg" class="small" role="status"></span></label>
+          <div class="slipWarn">⚠️ โอนแล้ว <b>ต้องแนบสลิปในหน้านี้</b> ระบบถึงจะเปิดให้ (ไม่ต้องส่งสลิปทางแชท)</div>
+          <ol class="paySteps">
+            <li>สแกน QR นี้ด้วยแอปธนาคาร โอน <b id="payAmount"></b> (ยอดต้องตรงเป๊ะ)</li>
+            <li>กดปุ่มด้านล่าง แล้วเลือกภาพสลิปจากคลังภาพ</li>
+          </ol>
+          <img src="/pay-qr.jpg" alt="QR พร้อมเพย์ของร้าน" class="payQr" />
+          <label class="pickBtn small" id="slipPick">
+            <input id="slip" type="file" accept="image/*" />
+            <span class="t">แนบสลิป</span>
+            <span class="s">ระบบตรวจสลิปและเติมให้ทันที</span>
+          </label>
+          <div id="slipMsg" class="muted" role="status"></div>
+        </div>
+      </section>
+
+      <!-- บัญชี -->
+      <section id="scrAccount" class="screen" hidden>
+        <div class="top">
+          <button class="iconBtn" id="accBack" type="button" aria-label="ย้อนกลับ">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 class="inline">ตั้งค่าคีย์ AI (โหมดเครื่องตัวเอง)</h2>
+          <div></div>
+        </div>
+        <div id="accNote" class="warn" hidden></div>
+        <div class="card c">
+          <div class="muted">คงเหลือ</div>
+          <div id="accCredits" class="big2"></div>
+          <button id="toTopup" class="mainBtn" type="button">เติมเครดิต</button>
+        </div>
+        <button type="button" class="lineBtn" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6c1.5-1.6 2.2-3.2 2.2-4.8C22 6.6 17.5 3 12 3z"/></svg><span><b>เข้าสู่ระบบด้วย LINE</b><small>ครั้งแรกรับ 5 เครดิตฟรี · เปลี่ยนเครื่องเครดิตไม่หาย</small></span></button>
+        <div id="accKeyBox" class="card keyBox" hidden>
+          <b>คีย์ Gemini ของคุณ (แบบถาวร)</b>
+          <ol class="keySteps">
+            <li>กดปุ่ม "เปิดหน้าสร้างคีย์" แล้วเข้าสู่ระบบด้วยบัญชี Google</li>
+            <li>กด <b>Create API key</b> (ถ้าถามโปรเจกต์ เลือกอันไหนก็ได้)</li>
+            <li>กด Copy key คัดลอกคีย์ แล้วกลับมาหน้านี้ กด "วางคีย์" แล้วกด "ตรวจคีย์"</li>
+          </ol>
+          <a class="pill linkPill" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">เปิดหน้าสร้างคีย์ ↗</a>
+          <label class="sr" for="accKey">คีย์ Gemini</label>
+          <input id="accKey" class="field" type="password" autocomplete="off" placeholder="วางคีย์ Gemini ที่นี่" />
+          <div class="row2">
+            <button id="pasteKey" class="secBtn" type="button">วางคีย์</button>
+            <button id="checkKey" class="secBtn" type="button">ตรวจคีย์</button>
+          </div>
+          <div id="keyMsg" class="muted" role="status"></div>
+          <button id="saveKey" class="ghostBtn" type="button" hidden>บันทึก</button>
+          <div class="muted small">ฟรี แต่ Google จำกัดจำนวนครั้งต่อวัน ใช้เยอะให้ผูกบัตรใน AI Studio · คีย์เก็บในมือถือเครื่องนี้เท่านั้น เราไม่บันทึกคีย์ เปลี่ยนเครื่องต้องใส่ใหม่</div>
+          <div id="accSpare" class="muted small" hidden></div>
+        </div>
+        <!-- lifetime users: the same Gemini models through OpenRouter -->
+        <div id="accOrBox" class="card keyBox" hidden>
+          <b>คีย์ OpenRouter (ใช้แทนคีย์ Gemini ได้)</b>
+          <div class="muted small">ใช้ AI รุ่นเดียวกับ Gemini แต่เติมเงินที่ OpenRouter แทน Google · ใช้ได้ทุกแบบคลิป ยกเว้นเสียงโคลน</div>
+          <ol class="keySteps">
+            <li>เติมเงินในหน้า <a href="https://openrouter.ai/credits" target="_blank" rel="noopener">Credits</a></li>
+            <li>กด "เปิดหน้าสร้างคีย์" แล้วกด <b>Create</b> ตั้งวงเงิน (Credit limit) ไว้ด้วย เช่น 5 ดอลลาร์</li>
+            <li>คัดลอกคีย์ (ขึ้นต้นด้วย sk-or-) กลับมาวาง แล้วกด "ตรวจคีย์"</li>
+          </ol>
+          <a class="pill linkPill" href="https://openrouter.ai/keys" target="_blank" rel="noopener">เปิดหน้าสร้างคีย์ ↗</a>
+          <label class="sr" for="accOrKey">คีย์ OpenRouter</label>
+          <input id="accOrKey" class="field" type="password" autocomplete="off" placeholder="วางคีย์ OpenRouter ที่นี่" />
+          <div class="row2">
+            <button id="pasteOrKey" class="secBtn" type="button">วางคีย์</button>
+            <button id="checkOrKey" class="secBtn" type="button">ตรวจคีย์</button>
+          </div>
+          <div id="orKeyMsg" class="muted" role="status"></div>
+          <button id="orToggle" class="secBtn" type="button" hidden></button>
+          <div class="muted small">คีย์เก็บในเครื่องนี้เท่านั้น เราไม่บันทึกคีย์ · ลบคีย์ออกจากช่องแล้วกด "ตรวจคีย์" = เลิกใช้</div>
+        </div>
+                <div id="accRrBox" class="card keyBox">
+          <b>คีย์ RelayRouter API (เลือกโมเดลเองได้)</b>
+          <div class="muted small">รองรับ <a href="https://www.relayrouter.ai" target="_blank" rel="noopener">relayrouter.ai</a> · แยกโมเดลสร้างสคริปต์/วิเคราะห์คลิป กับโมเดลเสียง (TTS) อิสระ</div>
+          <label class="sr" for="accRrUrl">RelayRouter Base URL</label>
+          <input id="accRrUrl" class="field" type="url" autocomplete="off" placeholder="https://api.relayrouter.ai" value="https://api.relayrouter.ai" />
+          <label class="sr" for="accRrKey">คีย์ RelayRouter</label>
+          <input id="accRrKey" class="field" type="password" autocomplete="off" placeholder="sk-..." />
+          <div class="muted small" style="margin-top:6px">โมเดลหลัก (วิเคราะห์คลิป / สคริปต์ / ภาพ / แคปชัน)</div>
+          <input id="accRrModel" class="field" type="text" autocomplete="off" placeholder="gemini-2.5-flash" value="gemini-2.5-flash" />
+          <div class="muted small" style="margin-top:6px">โมเดลเสียง (TTS พากย์เสียง)</div>
+          <input id="accRrTtsModel" class="field" type="text" autocomplete="off" placeholder="gemini-2.5-flash-preview-tts / kling-audio / tts-1" value="gemini-2.5-flash-preview-tts" />
+          <div class="row2" style="margin-top:6px">
+            <button id="useGeminiTtsBtn" class="pill" type="button">gemini-tts</button>
+            <button id="useKlingTtsBtn" class="pill" type="button">kling-audio</button>
+          </div>
+          <div id="klingVoiceBox" style="margin-top:8px">
+            <div class="muted small">ตั้งค่า Kling TTS (/kling/v1/audio/tts)</div>
+            <div class="row2" style="margin-top:4px">
+              <input id="accRrKlingVoice" class="field" type="text" autocomplete="off" placeholder="voice_id (เช่น reader_en_m-v1, genshin_vindi2)" value="reader_en_m-v1" />
+              <input id="accRrKlingLang" class="field" type="text" autocomplete="off" placeholder="voice_language (en / zh)" value="en" style="max-width:110px" />
+            </div>
+            <button id="fetchKlingVoices" class="secBtn" type="button" style="margin-top:6px">ดึงรายชื่อเสียง Kling</button>
+            <div id="klingVoiceList" class="muted small" style="margin-top:4px"></div>
+          </div>
+          <div class="row2">
+            <button id="pasteRrKey" class="secBtn" type="button">วางคีย์</button>
+            <button id="checkRrKey" class="secBtn" type="button">ตรวจคีย์ &amp; บันทึก</button>
+          </div>
+          <div id="rrKeyMsg" class="muted" role="status"></div>
+          <button id="rrToggle" class="secBtn" type="button" hidden></button>
+          <div class="muted small">คีย์และชื่อโมเดลเก็บเฉพาะในเครื่องนี้ · แก้ชื่อโมเดลแล้วระบบบันทึกให้อัตโนมัติ</div>
+        </div>
+        <div id="accOaBox" class="card keyBox">
+          <b>คีย์ OpenAI (ไม่ใส่ก็ได้)</b>
+          <div class="muted small">ใช้สร้างภาพประกอบ AI ในคลิปดึงคน แบบประหยัด ราว 5 ภาพ 1 บาท (คิดเงินกับบัญชี OpenAI ของคุณ ไม่หักเครดิต)</div>
+          <ol class="keySteps">
+            <li>กด "เปิดหน้าสร้างคีย์" เข้าสู่ระบบ OpenAI แล้วเติมเงินในหน้า Billing ก่อน</li>
+            <li>กด <b>Create new secret key</b> แล้วคัดลอกคีย์ (ขึ้นต้นด้วย sk-)</li>
+            <li>กลับมาหน้านี้ กด "วางคีย์" แล้วกด "ตรวจคีย์"</li>
+          </ol>
+          <a class="pill linkPill" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">เปิดหน้าสร้างคีย์ ↗</a>
+          <label class="sr" for="accOaKey">คีย์ OpenAI</label>
+          <input id="accOaKey" class="field" type="password" autocomplete="off" placeholder="sk-…" />
+          <div class="row2">
+            <button id="pasteOaKey" class="secBtn" type="button">วางคีย์</button>
+            <button id="checkOaKey" class="secBtn" type="button">ตรวจคีย์</button>
+          </div>
+          <div id="oaKeyMsg" class="muted" role="status"></div>
+          <div class="muted small">คีย์เก็บในเครื่องนี้เท่านั้น มือถือส่งคำสั่งสร้างภาพถึง OpenAI โดยตรง คีย์ไม่ผ่านเซิร์ฟเวอร์ของเรา</div>
+        </div>
+        <div id="lineOkBox" class="card" hidden>
+          <b>เข้าสู่ระบบด้วย LINE แล้ว ✅</b>
+          <div class="muted">ใช้ที่เครื่องอื่นด้วย: เปิดตัดปังที่เครื่องนั้นแล้วกด "เข้าสู่ระบบด้วย LINE" ใช้พร้อมกันได้ 4 เครื่อง เครดิตและคลิปของฉันใช้ร่วมกัน</div>
+        </div>
+        <div class="card agentBox" id="agentBox" hidden></div>
+        <div class="card extBox" id="extBox">
+          <b>💻 ส่วนขยาย Chrome "ตัดปัง Connect"</b>
+          <div class="muted small">เปิดหน้าสินค้า TikTok Shop ใน Chrome บนคอม กดส่ง สินค้าพร้อมรูปจะมาอยู่ใน "สินค้าที่เคยทำ" ทุกเครื่อง</div>
+          <div id="extMsg" class="muted small"></div>
+          <div class="row2">
+            <button id="extDl" class="secBtn" type="button">⬇️ ดาวน์โหลด</button>
+            <a class="secBtn" href="./guide.html#ext">📖 คู่มือติดตั้ง</a>
+          </div>
+        </div>
+        <div class="card recBox devBox" id="devBox">
+          <b>เครื่องที่เข้าระบบ <span id="devCount" class="muted small"></span></b>
+          <div class="muted small">ใช้บัญชีเดียว (LINE เดียว) ได้พร้อมกันสูงสุด 4 เครื่อง เข้าเครื่องที่ 5 เครื่องที่ไม่ได้ใช้นานที่สุดจะออกจากระบบเอง</div>
+          <div id="devList" class="devList"></div>
+        </div>
+        <div id="cloneBox" class="card cloneBox" hidden>
+          <div class="capHead"><b>🎙 เสียงโคลนของฉัน</b><button id="reloadClones" class="pill" type="button">ดึงเสียงใหม่</button></div>
+          <div class="muted small">เฉพาะแบบถาวร · เสียงเก็บในบัญชี Google ของคีย์คุณ (อายุ 1 ปี) เราไม่เก็บเสียงและคีย์ · เปลี่ยนเครื่องแค่ใส่คีย์เดิม เสียงจะกลับมาเอง</div>
+          <div id="cloneList" class="cloneList"></div>
+          <b class="cloneH">สร้างเสียงโคลนใหม่</b>
+          <div class="warn small"><span>⚠️ Google ให้โคลนเสียงได้เฉพาะโปรเจกต์ที่<b>ผูกบัตรแล้ว</b> (แบบชำระเงิน) ผูกบัตรใน Google AI Studio ก่อน แล้วค่อยกดสร้างเสียง</span></div>
+          <div class="muted small">ใช้ได้เฉพาะเสียงของคุณเอง (Google ให้เจ้าของเสียงอ่านคำยินยอม) อัดในที่เงียบ พูดเป็นธรรมชาติ ไม่มีเพลงหรือเสียงคนอื่น</div>
+          <label class="sr" for="cloneName">ชื่อเสียง</label>
+          <input id="cloneName" class="field" type="text" maxlength="40" placeholder="ชื่อเสียง เช่น เสียงฉัน ขายของ" />
+          <div class="cloneStep">
+            <b>1. เสียงตัวอย่าง 10-30 วินาที</b>
+            <div class="muted small">พูดอะไรก็ได้แบบที่จะใช้ในคลิป เช่น อ่านบทขายของสั้นๆ (ยาวเกิน 30 วิ ใช้ 30 วิแรก)</div>
+            <div class="recRow2"><button id="recSample" class="secBtn" type="button">🔴 อัดเสียง</button><label class="secBtn fileBtn">เลือกไฟล์<input id="fileSample" type="file" accept="audio/*,video/*" hidden /></label></div>
+            <div id="sampleInfo" class="muted small" role="status"></div>
+          </div>
+          <div class="cloneStep">
+            <b>2. อ่านคำยินยอมด้วยเสียงตัวเอง</b>
+            <div id="consentText" class="consentText"></div>
+            <div class="recRow2"><button id="recConsent" class="secBtn" type="button">🔴 อัดเสียง</button><label class="secBtn fileBtn">เลือกไฟล์<input id="fileConsent" type="file" accept="audio/*,video/*" hidden /></label></div>
+            <div id="consentInfo" class="muted small" role="status"></div>
+          </div>
+          <label class="cloneRights"><input id="cloneRights" type="checkbox" /> ยืนยันว่าเป็นเสียงของฉันเอง และฉันอ่านคำยินยอมเอง</label>
+          <button id="makeClone" class="mainBtn" type="button">🎙 สร้างเสียงโคลน</button>
+          <div id="cloneMsg" class="muted" role="status"></div>
+        </div>
+        <div class="card recBox">
+          <b>รหัสกู้คืนบัญชี</b>
+          <div class="muted">จดหรือแคปเก็บไว้ ใช้ย้ายเครดิตไปมือถือเครื่องใหม่ ห้ามให้คนอื่น</div>
+          <div class="recRow"><code id="accRecovery"></code><button id="copyRecovery" class="pill" type="button">คัดลอก</button></div>
+        </div>
+        <div class="card recBox">
+          <b>ย้ายบัญชีจากเครื่องเก่ามาเครื่องนี้</b>
+          <label class="sr" for="restoreCode">รหัสกู้คืน</label>
+          <input id="restoreCode" class="field" type="text" autocomplete="off" placeholder="XXXXX-XXXXX" />
+          <button id="restoreBtn" class="pill" type="button">ย้ายบัญชี</button>
+          <div id="restoreMsg" class="muted" role="status"></div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
